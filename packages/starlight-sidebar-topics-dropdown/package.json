@@ -31,7 +31,7 @@
     "./package.json": "./package.json"
   },
   "devDependencies": {
-    "@astrojs/starlight": "^0.42.4",
+    "@astrojs/starlight": "^0.43.1",
     "astro": "^7.3.5",
     "starlight-sidebar-topics": "^0.9.0"
   },
