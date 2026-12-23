@@ -33,7 +33,7 @@
     "starlight-sidebar-topics": "^0.9.0",
     "starlight-sidebar-topics-dropdown": "workspace:*"
   },
-  "packageManager": "pnpm@11.28.0",
+  "packageManager": "pnpm@12.6.0",
   "engines": {
     "node": ">=22.12.0"
   }
