@@ -26,8 +26,8 @@ jobs:
       - name: Install Dependencies
         run: pnpm i
 
-      - name: Run prettier
-        run: pnpm exec prettier . --write
+      - name: Run oxfmt
+        run: pnpm exec oxfmt --write .
 
       # Optimize all PNGs with https://pngquant.org/
       - run: sudo apt-get update && sudo apt-get install -y pngquant

@@ -18,17 +18,17 @@
     "build": "pnpm --filter starlight-sidebar-topics-dropdown-docs build",
     "check": "pnpm --filter starlight-sidebar-topics-dropdown-docs astro sync && astro check --noSync",
     "dev": "pnpm --filter starlight-sidebar-topics-dropdown-docs dev",
-    "format": "prettier . --write --cache --ignore-unknown",
+    "format": "oxfmt --write .",
+    "lint": "oxlint",
     "version": "pnpm changeset version && pnpm i --no-frozen-lockfile"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.2.0",
-    "@trivago/prettier-plugin-sort-imports": "7.0.0",
     "astro": "^7.3.5",
-    "prettier": "3.10.3",
-    "prettier-plugin-astro": "1.1.2",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.6.0",

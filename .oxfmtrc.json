@@ -1,0 +1,69 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "trailingComma": "es5",
+  "sortPackageJson": false,
+  "sortImports": {
+    "customGroups": [
+      {
+        "groupName": "internal-scope",
+        "elementNamePattern": ["@internal/**"]
+      },
+      {
+        "groupName": "models",
+        "elementNamePattern": ["@/models/**"]
+      },
+      {
+        "groupName": "utils",
+        "elementNamePattern": ["@/utils/**"]
+      },
+      {
+        "groupName": "ui",
+        "elementNamePattern": ["@/components/ui/**"]
+      },
+      {
+        "groupName": "components",
+        "elementNamePattern": ["@/components/**"]
+      }
+    ],
+    "groups": [
+      ["builtin", "external", "internal", "subpath", "unknown"],
+      "internal-scope",
+      "models",
+      "utils",
+      "components",
+      "ui",
+      ["parent", "sibling", "index"],
+      "style"
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["*.astro", "*.vue"],
+      "options": {
+        "sortImports": false
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "*.bundle.*",
+    "*.map",
+    "*.md",
+    "*.mdx",
+    "*.min.*",
+    ".astro/",
+    ".changeset/",
+    ".idea/",
+    ".nuxt/",
+    ".output/",
+    ".vscode/",
+    "__generated__/",
+    "build/",
+    "coverage/",
+    "dist/",
+    "next-env.d.ts",
+    "out/",
+    "playwright-report/",
+    "test-results/"
+  ]
+}
