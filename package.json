@@ -31,7 +31,7 @@
     "oxlint": "^1.99.0",
     "typescript": "^6.0.3"
   },
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": ">=22.12.0"
   }

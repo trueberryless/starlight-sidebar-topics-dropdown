@@ -17,6 +17,7 @@ jobs:
   changes:
     name: Filter
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:
@@ -37,6 +38,7 @@ jobs:
   changesets:
     name: Changesets
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       has-changesets: ${{ steps.changesets.outputs.has-changesets }}
     permissions:
@@ -88,6 +90,7 @@ jobs:
   image-tag:
     name: Image Tag
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:
@@ -122,6 +125,7 @@ jobs:
     needs: [changes, image-tag]
     if: needs.image-tag.outputs.is-published == 'false'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
@@ -151,6 +155,7 @@ jobs:
     name: Release
     needs: [image-tag, publish]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
