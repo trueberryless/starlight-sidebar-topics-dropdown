@@ -3,9 +3,25 @@ name: CI
 on:
   push:
     branches: [main]
+    # Nothing that CI runs depends on these files.
+    paths-ignore: &unused-files
+      - .github/ISSUE_TEMPLATE/**
+      - .github/PULL_REQUEST_TEMPLATE.md
+      - .github/labeler.yaml
+      - .github/renovate.json
+      - .github/template-files.json
+      - .github/workflows/format.yaml
+      - .github/workflows/labeler.yaml
+      - .github/workflows/publish.yaml
+      - .github/workflows/welcome-bot.yaml
+      - .vscode/**
+      - AGENTS.md
+      - LICENSE
   pull_request:
     branches: [main]
+    paths-ignore: *unused-files
   merge_group:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}

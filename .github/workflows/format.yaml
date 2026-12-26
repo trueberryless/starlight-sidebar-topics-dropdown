@@ -1,8 +1,6 @@
 name: autofix.ci
 on:
   pull_request:
-  push:
-    branches: [main]
 permissions:
   contents: read
 
@@ -13,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
 
       - name: Setup PNPM
@@ -30,11 +29,14 @@ jobs:
       - name: Run oxfmt
         run: pnpm exec oxfmt --write .
 
-      # Optimize all PNGs with https://pngquant.org/
-      - run: sudo apt-get update && sudo apt-get install -y pngquant
+      # Optimize new and changed PNGs with https://pngquant.org/
       - name: Run pngquant
         run: |
-          shopt -s globstar
-          find . -type d \( -name node_modules -o -name dist \) -prune -o -type f -name '*.png' -exec pngquant --force --skip-if-larger --ext .png 256 {} \;
+          git diff --name-only -z --diff-filter=AM HEAD^1 HEAD -- '*.png' > "$RUNNER_TEMP/pngs"
+          if [ -s "$RUNNER_TEMP/pngs" ]; then
+            sudo apt-get update && sudo apt-get install -y pngquant
+            # pngquant fails for a file it can't make smaller.
+            xargs -0 -n 1 pngquant --force --skip-if-larger --ext .png 256 -- < "$RUNNER_TEMP/pngs" || true
+          fi
 
       - uses: autofix-ci/action@c5b2d67aa2274e7b5a18224e8171550871fc7e4a # v1.3.4

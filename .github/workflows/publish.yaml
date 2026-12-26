@@ -42,6 +42,7 @@ jobs:
     outputs:
       has-changesets: ${{ steps.changesets.outputs.has-changesets }}
     permissions:
+      actions: write
       contents: write
       pull-requests: write
     steps:
@@ -86,6 +87,18 @@ jobs:
           git commit --amend -m "ci: release $NAME v$VERSION" --no-edit
           gh auth setup-git
           git push origin changeset-release/main:changeset-release/main --force
+
+      # GitHub holds back the checks of pull requests from this token, except for workflows started by hand.
+      - name: Start the checks of the release pull request
+        if: steps.changesets.outputs.has-changesets == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for workflow in ci.yaml integration.yaml; do
+            if grep -qs '^  workflow_dispatch:' ".github/workflows/$workflow"; then
+              gh workflow run "$workflow" --ref changeset-release/main
+            fi
+          done
 
   image-tag:
     name: Image Tag
