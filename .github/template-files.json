@@ -1,5 +1,5 @@
 {
-  "commit": "117794108f2052ab78468ec37b4f36baec5c91f5",
+  "commit": "ad54d108801643cbc3d01770d6ebd27d702b5e77",
   "files": {
     ".changeset/config.json": "sha256-6mi4ZK+ZNIwpjULgLT3l+XhcLL1Su5qenqQ8IOM9rwo=",
     ".changeset/README.md": "sha256-vzPHnX4Ed9ytDguYyNNk22/beU1i72i2FT1h6GizvfA=",
@@ -14,6 +14,7 @@
     ".node-version": "sha256-xK3i5mBp6Z+68HP9ed8s4kMC5fWWVCO89e0E4QIvkdQ=",
     ".oxfmtrc.json": "sha256-H6XurqcwPQ8800NgssjxtuKNmiYIHbABPKebstyTGh8=",
     ".oxlintrc.json": "sha256-slxBlsFxhRodl14ISWk4YPyRI7RCfTHmwF8CrluhYU8=",
+    "AGENTS.md": "sha256-xp3h6rVCiEwV+9D3tf11YXVFCkaXBl8E43MqtcKURTQ=",
     "docs/package.json": "sha256-vq5NrGNQvy2Dr9z/rYitSwJcfVYJ9mAeAOUYEqRK04w=",
     "LICENSE": "sha256-0NdGJKG3ZrNyRaAQ63O5pbaAr5kmE4dw0CzZpgLcJbg=",
     "package.json": "sha256-XIH+DCQV+cntnB3kIBGllvR8Us+C3A2BEPwJVEyCmb8=",
