@@ -13,7 +13,6 @@ on:
       - .github/workflows/format.yaml
       - .github/workflows/labeler.yaml
       - .github/workflows/publish.yaml
-      - .github/workflows/welcome-bot.yaml
       - .vscode/**
       - AGENTS.md
       - LICENSE

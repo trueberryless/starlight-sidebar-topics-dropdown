@@ -42,14 +42,21 @@ jobs:
     outputs:
       has-changesets: ${{ steps.changesets.outputs.has-changesets }}
     permissions:
-      actions: write
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
+      # GitHub holds back the checks of pull requests that the default token opens.
+      - name: Generate GitHub App token
+        id: generate_token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
           persist-credentials: false
 
       - name: Setup PNPM
@@ -71,13 +78,13 @@ jobs:
           version-script: pnpm run version
           commit-message: "ci: release"
           pr-title: "ci: release"
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.generate_token.outputs.token }}
           push-with-git-cli: true
 
       - name: Get published version
         if: steps.changesets.outputs.has-changesets == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -87,18 +94,6 @@ jobs:
           git commit --amend -m "ci: release $NAME v$VERSION" --no-edit
           gh auth setup-git
           git push origin changeset-release/main:changeset-release/main --force
-
-      # GitHub holds back the checks of pull requests from this token, except for workflows started by hand.
-      - name: Start the checks of the release pull request
-        if: steps.changesets.outputs.has-changesets == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for workflow in ci.yaml integration.yaml; do
-            if grep -qs '^  workflow_dispatch:' ".github/workflows/$workflow"; then
-              gh workflow run "$workflow" --ref changeset-release/main
-            fi
-          done
 
   image-tag:
     name: Image Tag
