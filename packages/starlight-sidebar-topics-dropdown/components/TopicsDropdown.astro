@@ -53,6 +53,7 @@ const dropdown = getTopicsDropdown(Astro.locals);
           <a
             {...attributes}
             href={topic.link}
+            aria-current={topic.isCurrent ? "true" : undefined}
             class:list={[
               "starlight-sidebar-topics-dropdown-item",
               {
@@ -255,12 +256,37 @@ const dropdown = getTopicsDropdown(Astro.locals);
 
       button.addEventListener(
         "click",
-        () =>
+        () => {
+          // Safari does not focus buttons on click.
+          button.focus();
           this.#toggle(
             button,
             menu,
             button.getAttribute("aria-expanded") !== "true"
-          ),
+          );
+        },
+        { signal }
+      );
+
+      this.addEventListener(
+        "keydown",
+        (event) => {
+          if (event.key !== "Escape" || menu.hidden) return;
+          event.preventDefault();
+          this.#toggle(button, menu, false);
+          button.focus();
+        },
+        { signal }
+      );
+
+      this.addEventListener(
+        "focusout",
+        (event) => {
+          // Safari reports no `relatedTarget` when a link is clicked, so the menu has to stay open.
+          if (!(event.relatedTarget instanceof Node)) return;
+          if (this.contains(event.relatedTarget)) return;
+          this.#toggle(button, menu, false);
+        },
         { signal }
       );
 
