@@ -1,5 +1,13 @@
 # starlight-sidebar-topics-dropdown
 
+## 0.7.2
+
+### Patch Changes
+
+- [#148](https://github.com/trueberryless/starlight-sidebar-topics-dropdown/pull/148) [`cd5f4ab`](https://github.com/trueberryless/starlight-sidebar-topics-dropdown/commit/cd5f4ab8b5275e0dcd6b8eb1e63923121fe0c19c) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes keyboard and screen reader support in the dropdown: <kbd>Escape</kbd> and tabbing out close the menu, and the current topic is marked with `aria-current`.
+
+- [#148](https://github.com/trueberryless/starlight-sidebar-topics-dropdown/pull/148) [`cd5f4ab`](https://github.com/trueberryless/starlight-sidebar-topics-dropdown/commit/cd5f4ab8b5275e0dcd6b8eb1e63923121fe0c19c) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes a typo in the default error hint.
+
 ## 0.7.1
 
 ### Patch Changes
